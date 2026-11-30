@@ -25,7 +25,7 @@ docker run -d \
     mysql-local:1.0.0
 ```
 
-3. Get the internal IP address of the running MYSql container. Take the address from object with key "containers":
+3. Get the internal IP address of the running MYSql container. Take the address from object with key "Containers":
 
 ```
 docker network inspect bridge
@@ -46,7 +46,7 @@ docker build -t todoapp:2.0.0 .
 ```
 docker run -d \
     --name todoapp \
-    -p 8080:8080 \
+    -p 8080:8000 \
     todoapp:2.0.0
 ```
 
