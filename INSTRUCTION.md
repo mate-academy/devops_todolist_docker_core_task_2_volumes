@@ -2,14 +2,18 @@
 
 ## Docker Hub Repository
 
-https://hub.docker.com/repository/docker/gregoryu85/mysql-local/general
+Application:
+https://hub.docker.com/r/gregoryu85/todoapp
+
+MySQL:
+https://hub.docker.com/r/gregoryu85/mysql-local
 
 ## 1. Run MySQL Container with Volume Attached
 
 1. Create a Docker volume to persist database data:
 
 ```
-docker volume create mysql-local
+docker volume create mysql_data
 ```
 
 2. Run the MySQL container in detached mode with the volume attached:
@@ -18,7 +22,7 @@ docker volume create mysql-local
 docker run -d \
     --name mysql-db \
     -v mysql_data:/var/lib/mysql \
-    mysql-local:2.0.0
+    mysql-local:1.0.0
 ```
 
 3. Get the internal IP address of the running MYSql container. Take the address from object with key "containers":
@@ -31,13 +35,19 @@ docker network inspect bridge
 
 1. Make sure the MySQL container (`mysql-db`) is running and the application database configuration points to its IP address.
 
-2. Run the application container and map the host port to the container port:
+2. Build the application image
+
+```
+docker build -t todoapp:2.0.0 .
+```
+
+3. Run the application container and map the host port to the container port:
 
 ```
 docker run -d \
-    --name mysql-local-app \
+    --name todoapp \
     -p 8080:8080 \
-    mysql-local:2.0.0
+    todoapp:2.0.0
 ```
 
 ## 3. Access the Application via Browser
