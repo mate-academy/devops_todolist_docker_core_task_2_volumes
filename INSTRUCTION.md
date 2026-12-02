@@ -9,6 +9,7 @@ Find the mysql container IP and set it as HOST in todolist/settings.py:
 docker network inspect bridge
 docker build . -t todoapp:2.0.0
 docker run -d -p 8080:8080 --name todoapp todoapp:2.0.0
+The Dockerfile ENTRYPOINT runs Django on 0.0.0.0:8080, so the port mapping is 8080:8080
 ```
 ## Docker Hub:
 https://hub.docker.com/r/memilkish/todoapp
