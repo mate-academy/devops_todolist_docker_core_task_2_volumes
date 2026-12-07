@@ -23,17 +23,26 @@ Wait 10-15 seconds for MySQL to initialize, then verify:
 docker logs mysql-local
 ```
 
-## 3. Run the App container
+## 3. Get the MySQL container IP address
+
+```bash
+docker inspect -f '{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}' mysql-local
+```
+
+## 4. Run the App container
+
+Replace `<MYSQL_IP>` with the IP from step 3:
 
 ```bash
 docker run -d \
   --name todoapp \
   --network todoapp-network \
   -p 8080:8080 \
+  -e MYSQL_HOST=<MYSQL_IP> \
   nazarroshchuk/todoapp:2.0.0
 ```
 
-## 4. Access the application
+## 5. Access the application
 
 Open in browser: http://localhost:8080
 
