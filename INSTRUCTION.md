@@ -49,6 +49,19 @@ with the MySQL container IP address.
 ```bash
 docker build . -t todoapp:2.0.0
 ```
+## Initialize the database schema
+
+Make sure the MySQL container is running and ready
+to accept connections.
+
+Run the database migrations:
+
+```bash
+docker run --rm --entrypoint python todoapp:2.0.0 manage.py migrate
+```
+
+This creates the required database tables before
+starting the application.
 
 ## 6. Run the application container
 The Django server is explicitly configured in the
