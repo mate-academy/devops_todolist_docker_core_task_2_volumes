@@ -67,10 +67,7 @@ DATABASES = {
         'NAME': 'app_db',
         'USER': 'app_user',
         'PASSWORD': '1234',
-        # Replace localhost with the IP of the running MySQL container before
-        # building the app image. migrate runs during docker build and must
-        # reach that container.
-        'HOST': 'localhost',
+        'HOST': '172.17.0.2',  # IP of the running mysql-local container
         'PORT': '',  # Leave this empty to use the default MySQL port (3306).
     }
 }
