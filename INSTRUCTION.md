@@ -51,6 +51,9 @@ docker build . -t todoapp:2.0.0
 ```
 
 ## 6. Run the application container
+The Django server is explicitly configured in the
+Dockerfile to listen on 0.0.0.0:8080 instead of
+the default port 8000.
 
 ```bash
 docker run -d --name todoapp-v2 -p 8080:8080 todoapp:2.0.0
