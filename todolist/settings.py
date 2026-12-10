@@ -70,6 +70,7 @@ DATABASES = {
         'HOST': '172.17.0.2',
         'PORT': '',
     }
+}
 
     # "default": {
     #     "ENGINE": "django.db.backends.mysql",

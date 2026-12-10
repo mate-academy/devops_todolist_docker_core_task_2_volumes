@@ -34,11 +34,11 @@ The database host is set at build time, so the app image must be built after set
 'HOST': '<MYSQL_CONTAINER_IP>',
 ```
 
-2. Build the image and run the container:
+2. Build the image and run the container (the app listens on port 8080 inside the container, it is published on port 8000):
 
 ```
 docker build -t todoapp:2.0.0 .
-docker run -d --name todoapp -p 8080:8080 todoapp:2.0.0
+docker run -d --name todoapp -p 8000:8080 todoapp:2.0.0
 ```
 
 3. Check that the app has started:
@@ -47,9 +47,7 @@ docker run -d --name todoapp -p 8080:8080 todoapp:2.0.0
 docker logs todoapp
 ```
 
-The image on Docker Hub was built with the host `172.17.0.2`, so it should not be used directly unless your MySQL container has exactly this IP address. Build the image yourself as described above.
-
 ## 3. Access the application
 
-Open http://localhost:8080 in your browser.
-The API is available at http://localhost:8080/api/.
+Open http://localhost:8000/ in your browser.
+The API is available at http://localhost:8000/api/.
