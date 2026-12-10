@@ -70,7 +70,6 @@ DATABASES = {
         'HOST': '172.17.0.2',
         'PORT': '',
     }
-}
 
     # "default": {
     #     "ENGINE": "django.db.backends.mysql",
@@ -80,7 +79,6 @@ DATABASES = {
     #     "PASSWORD": "my-secret-pw", 
     #     "USER": "root",
     # }
-
 # Internationalization
 # https://docs.djangoproject.com/en/1.7/topics/i18n/
 
