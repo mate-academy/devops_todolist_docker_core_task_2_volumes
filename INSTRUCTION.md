@@ -23,9 +23,18 @@ Wait for `ready for connections` on port `3306`. The named volume
 1. Leave `todo-mysql` running. Run `docker inspect todo-mysql` and find its
    `IPAddress` under `NetworkSettings → Networks → bridge`.
 2. In `todolist/settings.py`, set the database `HOST` to that IP address.
-3. From the project folder, build and start the app:
+3. With MySQL ready, build the Django image from the project folder. During
+   the build, the Dockerfile runs `python manage.py migrate` to create the
+   required tables in MySQL. `--no-cache` makes sure this step runs even
+   when Docker has a cached build and you're using a fresh MySQL volume.
+
    ```bash
-   docker build -t todoapp:2.0.0 .
+   docker build --no-cache -t todoapp:2.0.0 .
+   ```
+
+   After the build succeeds, start the app:
+
+   ```bash
    docker run -d --name todoapp-volumes --network bridge -p 8081:8080 todoapp:2.0.0
    ```
 4. Open [http://localhost:8081/](http://localhost:8081/) in your browser.
