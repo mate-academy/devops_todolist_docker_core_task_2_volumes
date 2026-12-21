@@ -73,15 +73,15 @@ your Docker Hub username, and push it:
 
 ```bash
 docker login
-docker tag todoapp:2.0.0 YOUR_DOCKERHUB_USERNAME/todoapp:2.0.0
-docker push YOUR_DOCKERHUB_USERNAME/todoapp:2.0.0
+docker tag todoapp:2.0.0 verteiger/todoapp:2.0.0
+docker push verteiger/todoapp:2.0.0
 ```
 
-Docker Hub repository: [YOUR_DOCKERHUB_USERNAME/todoapp](https://hub.docker.com/r/YOUR_DOCKERHUB_USERNAME/todoapp)
+Docker Hub repository: [verteiger/todoapp](https://hub.docker.com/r/verteiger/todoapp)
 
 To push the MySQL image as well:
 
 ```bash
-docker tag mysql-local:1.0.0 YOUR_DOCKERHUB_USERNAME/mysql-local:1.0.0
-docker push YOUR_DOCKERHUB_USERNAME/mysql-local:1.0.0
+docker tag mysql-local:1.0.0 verteiger/mysql-local:1.0.0
+docker push verteiger/mysql-local:1.0.0
 ```
