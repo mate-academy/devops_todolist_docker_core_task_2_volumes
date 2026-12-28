@@ -96,4 +96,5 @@ The Django application will be available on port `8080`.
 To stop the containers:
 
 ```bash
-docker
+docker stop todoapp mysql-local
+```
