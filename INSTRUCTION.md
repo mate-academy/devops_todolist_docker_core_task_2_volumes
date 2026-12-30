@@ -17,7 +17,7 @@ Install Docker: https://www.docker.com/get-started/
 ## 1. Run the mysql-local image from Docker Hub
 
 ```bash
-docker run -d -p 3306:3306 --name mysql vladsur/mysql-local:1.0.0
+docker run -d -p 3306:3306 --name mysql -v my-mysql-data:/var/lib/mysql vladsur/mysql-local:1.0.0
 ```
 
 ## 2. Find IP address of the database container
